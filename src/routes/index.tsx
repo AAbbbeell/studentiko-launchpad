@@ -141,14 +141,6 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <div className="hidden md:flex items-center gap-3">
-          <button className="text-sm font-semibold px-4 py-2 rounded-full border border-border hover:border-primary hover:text-primary transition">
-            Login
-          </button>
-          <button className="text-sm font-semibold px-5 py-2 rounded-full gradient-brand text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-0.5 transition">
-            Get Started
-          </button>
-        </div>
         <button className="md:hidden p-2" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -167,10 +159,6 @@ function Nav() {
                   {l}
                 </a>
               ))}
-              <div className="flex gap-3 pt-2">
-                <button className="flex-1 text-sm font-semibold px-4 py-2 rounded-full border border-border">Login</button>
-                <button className="flex-1 text-sm font-semibold px-4 py-2 rounded-full gradient-brand text-white">Get Started</button>
-              </div>
             </div>
           </motion.div>
         )}
