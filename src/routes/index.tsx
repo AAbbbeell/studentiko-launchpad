@@ -432,7 +432,7 @@ function Programs() {
               whileHover={{ y: -6 }}
               className="rounded-3xl border border-border bg-card p-6 hover:border-primary/40 transition group"
             >
-              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-gradient-to-br from-indigo-500/10 via-fuchsia-500/10 to-cyan-500/10 text-primary group-hover:gradient-brand group-hover:text-white transition">
+              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
                 <p.icon className="h-7 w-7" />
               </div>
               <h3 className="mt-5 font-display font-bold text-lg">{p.title}</h3>
