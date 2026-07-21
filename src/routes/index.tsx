@@ -500,8 +500,8 @@ function Opportunities() {
               whileHover={{ y: -6 }}
               className="rounded-3xl overflow-hidden border border-border bg-card group"
             >
-              <div className={`h-32 bg-gradient-to-br ${o.tone} relative`}>
-                <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,white,transparent_60%)]" />
+              <div className="h-32 bg-primary relative">
+
                 <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white/90 bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
                   {o.cat}
                 </span>
