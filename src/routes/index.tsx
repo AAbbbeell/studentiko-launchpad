@@ -291,8 +291,8 @@ function Hero() {
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </AnimatePresence>
-            <div className={`absolute inset-0 bg-gradient-to-tr ${slides[i].tone} mix-blend-multiply`} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-indigo-900/40 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-black/40" />
 
             <motion.div
               key={`card-${i}`}
@@ -432,7 +432,7 @@ function Programs() {
               whileHover={{ y: -6 }}
               className="rounded-3xl border border-border bg-card p-6 hover:border-primary/40 transition group"
             >
-              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-gradient-to-br from-indigo-500/10 via-fuchsia-500/10 to-cyan-500/10 text-primary group-hover:gradient-brand group-hover:text-white transition">
+              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
                 <p.icon className="h-7 w-7" />
               </div>
               <h3 className="mt-5 font-display font-bold text-lg">{p.title}</h3>
@@ -500,8 +500,8 @@ function Opportunities() {
               whileHover={{ y: -6 }}
               className="rounded-3xl overflow-hidden border border-border bg-card group"
             >
-              <div className={`h-32 bg-gradient-to-br ${o.tone} relative`}>
-                <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,white,transparent_60%)]" />
+              <div className="h-32 bg-primary relative">
+
                 <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white/90 bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
                   {o.cat}
                 </span>
@@ -599,7 +599,7 @@ function Community() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
               whileHover={{ y: -6 }}
-              className={`rounded-3xl p-6 text-white bg-gradient-to-br ${c.color} shadow-xl shadow-indigo-500/20`}
+              className="rounded-3xl p-6 text-white bg-primary shadow-xl shadow-indigo-500/20"
             >
               <div className="h-10 w-10 rounded-xl bg-white/20 grid place-items-center">
                 <MessageSquare className="h-5 w-5" />
