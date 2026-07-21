@@ -5,9 +5,9 @@ import {
   GraduationCap, Users, Briefcase, Award, Calendar, Globe,
   Code2, Palette, Cloud, Shield, Brain, BarChart3, Megaphone, Target,
   Map, FileText, MessageSquare, BadgeCheck, Network, Handshake, Bell, Trophy, LineChart,
-  Twitter, Linkedin, Instagram, Facebook, Github, ArrowRight, Sparkles, Star,
-  Menu, X,
-} from "lucide-react";
+  Twitter, Linkedin, Instagram, Facebook, Github,
+  ArrowRight, Sparkles, Star, Menu, X,
+} from "@/lib/icons";
 
 import heroLearning from "@/assets/hero-learning.jpg";
 import heroCoding from "@/assets/hero-coding.jpg";
