@@ -599,7 +599,7 @@ function Community() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
               whileHover={{ y: -6 }}
-              className={`rounded-3xl p-6 text-white bg-gradient-to-br ${c.color} shadow-xl shadow-indigo-500/20`}
+              className="rounded-3xl p-6 text-white bg-primary shadow-xl shadow-indigo-500/20"
             >
               <div className="h-10 w-10 rounded-xl bg-white/20 grid place-items-center">
                 <MessageSquare className="h-5 w-5" />
