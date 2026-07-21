@@ -291,8 +291,8 @@ function Hero() {
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </AnimatePresence>
-            <div className={`absolute inset-0 bg-gradient-to-tr ${slides[i].tone} mix-blend-multiply`} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-indigo-900/40 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-black/40" />
 
             <motion.div
               key={`card-${i}`}
