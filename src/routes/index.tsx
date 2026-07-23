@@ -506,9 +506,17 @@ function Opportunities() {
               whileHover={{ y: -6 }}
               className="rounded-3xl overflow-hidden border border-border bg-card group"
             >
-              <div className="h-32 bg-primary relative">
-
-                <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white/90 bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
+              <div className="h-40 bg-primary relative overflow-hidden">
+                <img
+                  src={o.image}
+                  alt={o.title}
+                  loading="lazy"
+                  width={800}
+                  height={512}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/30" />
+                <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
                   {o.cat}
                 </span>
               </div>
