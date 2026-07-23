@@ -7,7 +7,7 @@ import {
   Map, FileText, MessageSquare, BadgeCheck, Network, Handshake, Bell, Trophy, LineChart,
   ArrowRight, Sparkles, Star, Menu, X,
 } from "lucide-react";
-import { Twitter, Linkedin, Instagram, Facebook, Github } from "@/lib/social-icons";
+import { Twitter, Linkedin, Instagram, Facebook, Github, Discord, Telegram, WhatsApp } from "@/lib/social-icons";
 
 import heroLearning from "@/assets/hero-learning.jpg";
 import heroCoding from "@/assets/hero-coding.jpg";
@@ -590,10 +590,10 @@ function Testimonials() {
 
 function Community() {
   const chans = [
-    { name: "Discord", color: "from-indigo-500 to-violet-600" },
-    { name: "Telegram", color: "from-cyan-500 to-blue-600" },
-    { name: "WhatsApp", color: "from-green-500 to-emerald-600" },
-    { name: "LinkedIn", color: "from-sky-600 to-blue-700" },
+    { name: "Discord", icon: Discord },
+    { name: "Telegram", icon: Telegram },
+    { name: "WhatsApp", icon: WhatsApp },
+    { name: "LinkedIn", icon: Linkedin },
   ];
   return (
     <section id="community" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
@@ -616,7 +616,7 @@ function Community() {
               className="rounded-3xl p-6 text-white bg-primary shadow-xl shadow-indigo-500/20"
             >
               <div className="h-10 w-10 rounded-xl bg-white/20 grid place-items-center">
-                <MessageSquare className="h-5 w-5" />
+                <c.icon className="h-5 w-5" />
               </div>
               <div className="mt-5 font-display font-bold text-xl">{c.name}</div>
               <div className="mt-1 text-sm text-white/80">Join the conversation →</div>
