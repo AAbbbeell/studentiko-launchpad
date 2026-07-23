@@ -51,13 +51,22 @@ const stats = [
 const brands = ["Google", "Microsoft", "Flutter", "Meta", "GitHub", "AWS", "IBM", "Oracle"];
 
 const features = [
-  { icon: GraduationCap, title: "Career Training", desc: "Professional courses taught by industry experts." },
-  { icon: Users, title: "Mentorship", desc: "One-on-one guidance from working professionals." },
-  { icon: Briefcase, title: "Internships", desc: "Discover internship opportunities that matter." },
-  { icon: Award, title: "Scholarships", desc: "Find scholarships from around the world." },
-  { icon: Calendar, title: "Events", desc: "Hackathons, bootcamps and live workshops." },
-  { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students." },
+  { icon: GraduationCap, title: "Career Training", desc: "Professional courses taught by industry experts.", color: "indigo" },
+  { icon: Users, title: "Mentorship", desc: "One-on-one guidance from working professionals.", color: "violet" },
+  { icon: Briefcase, title: "Internships", desc: "Discover internship opportunities that matter.", color: "cyan" },
+  { icon: Award, title: "Scholarships", desc: "Find scholarships from around the world.", color: "fuchsia" },
+  { icon: Calendar, title: "Events", desc: "Hackathons, bootcamps and live workshops.", color: "amber" },
+  { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students.", color: "emerald" },
 ];
+
+const featureColorStyles: Record<string, { bg: string; text: string; shadow: string }> = {
+  indigo: { bg: "bg-indigo-100", text: "text-indigo-600", shadow: "shadow-indigo-500/20" },
+  violet: { bg: "bg-violet-100", text: "text-violet-600", shadow: "shadow-violet-500/20" },
+  cyan: { bg: "bg-cyan-100", text: "text-cyan-600", shadow: "shadow-cyan-500/20" },
+  fuchsia: { bg: "bg-fuchsia-100", text: "text-fuchsia-600", shadow: "shadow-fuchsia-500/20" },
+  amber: { bg: "bg-amber-100", text: "text-amber-600", shadow: "shadow-amber-500/20" },
+  emerald: { bg: "bg-emerald-100", text: "text-emerald-600", shadow: "shadow-emerald-500/20" },
+};
 
 const programs = [
   { icon: Code2, title: "Software Development", d: "16 weeks" },
@@ -405,7 +414,7 @@ function Features() {
               whileHover={{ y: -6 }}
               className="group relative rounded-3xl bg-card border border-border p-7 shadow-[0_4px_30px_-12px_rgba(79,70,229,0.08)] hover:shadow-[0_20px_60px_-20px_rgba(79,70,229,0.35)] transition"
             >
-              <div className="h-12 w-12 rounded-2xl gradient-brand grid place-items-center text-white shadow-lg shadow-indigo-500/30">
+              <div className={`h-12 w-12 rounded-2xl grid place-items-center shadow-lg ${featureColorStyles[f.color].bg} ${featureColorStyles[f.color].text} ${featureColorStyles[f.color].shadow}`}>
                 <f.icon className="h-6 w-6" />
               </div>
               <h3 className="mt-5 font-display font-bold text-xl">{f.title}</h3>
