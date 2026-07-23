@@ -59,13 +59,13 @@ const features = [
   { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students.", color: "emerald" },
 ];
 
-const featureColorStyles: Record<string, { bg: string; text: string; shadow: string }> = {
-  indigo: { bg: "bg-indigo-100", text: "text-indigo-600", shadow: "shadow-indigo-500/20" },
-  violet: { bg: "bg-violet-100", text: "text-violet-600", shadow: "shadow-violet-500/20" },
-  cyan: { bg: "bg-cyan-100", text: "text-cyan-600", shadow: "shadow-cyan-500/20" },
-  fuchsia: { bg: "bg-fuchsia-100", text: "text-fuchsia-600", shadow: "shadow-fuchsia-500/20" },
-  amber: { bg: "bg-amber-100", text: "text-amber-600", shadow: "shadow-amber-500/20" },
-  emerald: { bg: "bg-emerald-100", text: "text-emerald-600", shadow: "shadow-emerald-500/20" },
+const featureColorStyles: Record<string, { bg: string; cardBg: string; text: string; shadow: string; border: string }> = {
+  indigo: { bg: "bg-indigo-100", cardBg: "bg-indigo-50/90", text: "text-indigo-600", shadow: "shadow-indigo-500/20", border: "border-indigo-100" },
+  violet: { bg: "bg-violet-100", cardBg: "bg-violet-50/90", text: "text-violet-600", shadow: "shadow-violet-500/20", border: "border-violet-100" },
+  cyan: { bg: "bg-cyan-100", cardBg: "bg-cyan-50/90", text: "text-cyan-600", shadow: "shadow-cyan-500/20", border: "border-cyan-100" },
+  fuchsia: { bg: "bg-fuchsia-100", cardBg: "bg-fuchsia-50/90", text: "text-fuchsia-600", shadow: "shadow-fuchsia-500/20", border: "border-fuchsia-100" },
+  amber: { bg: "bg-amber-100", cardBg: "bg-amber-50/90", text: "text-amber-600", shadow: "shadow-amber-500/20", border: "border-amber-100" },
+  emerald: { bg: "bg-emerald-100", cardBg: "bg-emerald-50/90", text: "text-emerald-600", shadow: "shadow-emerald-500/20", border: "border-emerald-100" },
 };
 
 const programs = [
@@ -412,14 +412,13 @@ function Features() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
               whileHover={{ y: -6 }}
-              className="group relative rounded-3xl bg-card border border-border p-7 shadow-[0_4px_30px_-12px_rgba(79,70,229,0.08)] hover:shadow-[0_20px_60px_-20px_rgba(79,70,229,0.35)] transition"
+              className={`group relative rounded-3xl ${featureColorStyles[f.color].cardBg} border ${featureColorStyles[f.color].border} p-7 shadow-[0_4px_30px_-12px_rgba(79,70,229,0.08)] hover:shadow-[0_20px_60px_-20px_rgba(79,70,229,0.35)] transition`}
             >
               <div className={`h-12 w-12 rounded-2xl grid place-items-center shadow-lg ${featureColorStyles[f.color].bg} ${featureColorStyles[f.color].text} ${featureColorStyles[f.color].shadow}`}>
                 <f.icon className="h-6 w-6" />
               </div>
               <h3 className="mt-5 font-display font-bold text-xl">{f.title}</h3>
               <p className="mt-2 text-muted-foreground leading-relaxed">{f.desc}</p>
-              <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition -z-10 blur-2xl gradient-brand" style={{ opacity: 0 }} />
             </motion.div>
           ))}
         </div>
