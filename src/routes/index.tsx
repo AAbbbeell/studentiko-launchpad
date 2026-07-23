@@ -51,12 +51,12 @@ const stats = [
 const brands = ["Google", "Microsoft", "Flutter", "Meta", "GitHub", "AWS", "IBM", "Oracle"];
 
 const features = [
-  { icon: GraduationCap, title: "Career Training", desc: "Professional courses taught by industry experts." },
-  { icon: Users, title: "Mentorship", desc: "One-on-one guidance from working professionals." },
-  { icon: Briefcase, title: "Internships", desc: "Discover internship opportunities that matter." },
-  { icon: Award, title: "Scholarships", desc: "Find scholarships from around the world." },
-  { icon: Calendar, title: "Events", desc: "Hackathons, bootcamps and live workshops." },
-  { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students." },
+  { icon: GraduationCap, title: "Career Training", desc: "Professional courses taught by industry experts.", color: "indigo" },
+  { icon: Users, title: "Mentorship", desc: "One-on-one guidance from working professionals.", color: "violet" },
+  { icon: Briefcase, title: "Internships", desc: "Discover internship opportunities that matter.", color: "cyan" },
+  { icon: Award, title: "Scholarships", desc: "Find scholarships from around the world.", color: "fuchsia" },
+  { icon: Calendar, title: "Events", desc: "Hackathons, bootcamps and live workshops.", color: "amber" },
+  { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students.", color: "emerald" },
 ];
 
 const programs = [
