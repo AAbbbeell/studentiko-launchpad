@@ -59,6 +59,15 @@ const features = [
   { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students.", color: "emerald" },
 ];
 
+const featureColorStyles: Record<string, { bg: string; text: string; shadow: string }> = {
+  indigo: { bg: "bg-indigo-100", text: "text-indigo-600", shadow: "shadow-indigo-500/20" },
+  violet: { bg: "bg-violet-100", text: "text-violet-600", shadow: "shadow-violet-500/20" },
+  cyan: { bg: "bg-cyan-100", text: "text-cyan-600", shadow: "shadow-cyan-500/20" },
+  fuchsia: { bg: "bg-fuchsia-100", text: "text-fuchsia-600", shadow: "shadow-fuchsia-500/20" },
+  amber: { bg: "bg-amber-100", text: "text-amber-600", shadow: "shadow-amber-500/20" },
+  emerald: { bg: "bg-emerald-100", text: "text-emerald-600", shadow: "shadow-emerald-500/20" },
+};
+
 const programs = [
   { icon: Code2, title: "Software Development", d: "16 weeks" },
   { icon: Palette, title: "UI/UX Design", d: "12 weeks" },
