@@ -59,13 +59,13 @@ const features = [
   { icon: Globe, title: "Community", desc: "Connect with like-minded ambitious students.", color: "emerald" },
 ];
 
-const featureColorStyles: Record<string, { bg: string; text: string; shadow: string }> = {
-  indigo: { bg: "bg-indigo-100", text: "text-indigo-600", shadow: "shadow-indigo-500/20" },
-  violet: { bg: "bg-violet-100", text: "text-violet-600", shadow: "shadow-violet-500/20" },
-  cyan: { bg: "bg-cyan-100", text: "text-cyan-600", shadow: "shadow-cyan-500/20" },
-  fuchsia: { bg: "bg-fuchsia-100", text: "text-fuchsia-600", shadow: "shadow-fuchsia-500/20" },
-  amber: { bg: "bg-amber-100", text: "text-amber-600", shadow: "shadow-amber-500/20" },
-  emerald: { bg: "bg-emerald-100", text: "text-emerald-600", shadow: "shadow-emerald-500/20" },
+const featureColorStyles: Record<string, { bg: string; cardBg: string; text: string; shadow: string; border: string }> = {
+  indigo: { bg: "bg-indigo-100", cardBg: "bg-indigo-50/90", text: "text-indigo-600", shadow: "shadow-indigo-500/20", border: "border-indigo-100" },
+  violet: { bg: "bg-violet-100", cardBg: "bg-violet-50/90", text: "text-violet-600", shadow: "shadow-violet-500/20", border: "border-violet-100" },
+  cyan: { bg: "bg-cyan-100", cardBg: "bg-cyan-50/90", text: "text-cyan-600", shadow: "shadow-cyan-500/20", border: "border-cyan-100" },
+  fuchsia: { bg: "bg-fuchsia-100", cardBg: "bg-fuchsia-50/90", text: "text-fuchsia-600", shadow: "shadow-fuchsia-500/20", border: "border-fuchsia-100" },
+  amber: { bg: "bg-amber-100", cardBg: "bg-amber-50/90", text: "text-amber-600", shadow: "shadow-amber-500/20", border: "border-amber-100" },
+  emerald: { bg: "bg-emerald-100", cardBg: "bg-emerald-50/90", text: "text-emerald-600", shadow: "shadow-emerald-500/20", border: "border-emerald-100" },
 };
 
 const programs = [
