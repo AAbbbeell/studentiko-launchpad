@@ -414,7 +414,7 @@ function Features() {
               whileHover={{ y: -6 }}
               className="group relative rounded-3xl bg-card border border-border p-7 shadow-[0_4px_30px_-12px_rgba(79,70,229,0.08)] hover:shadow-[0_20px_60px_-20px_rgba(79,70,229,0.35)] transition"
             >
-              <div className="h-12 w-12 rounded-2xl gradient-brand grid place-items-center text-white shadow-lg shadow-indigo-500/30">
+              <div className={`h-12 w-12 rounded-2xl grid place-items-center shadow-lg ${featureColorStyles[f.color].bg} ${featureColorStyles[f.color].text} ${featureColorStyles[f.color].shadow}`}>
                 <f.icon className="h-6 w-6" />
               </div>
               <h3 className="mt-5 font-display font-bold text-xl">{f.title}</h3>
