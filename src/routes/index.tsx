@@ -14,6 +14,12 @@ import heroCoding from "@/assets/hero-coding.jpg";
 import heroScholarship from "@/assets/hero-scholarship.jpg";
 import heroInternship from "@/assets/hero-internship.jpg";
 import heroConference from "@/assets/hero-conference.jpg";
+import oppInternship from "@/assets/opp-internship.jpg";
+import oppScholarship from "@/assets/opp-scholarship.jpg";
+import oppCompetition from "@/assets/opp-competition.jpg";
+import oppHackathon from "@/assets/opp-hackathon.jpg";
+import oppVolunteer from "@/assets/opp-volunteer.jpg";
+import oppExchange from "@/assets/opp-exchange.jpg";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -77,12 +83,12 @@ const benefits = [
 ];
 
 const opportunities = [
-  { cat: "Internship", title: "Google STEP Program", deadline: "Mar 15", tone: "from-indigo-500 to-violet-500" },
-  { cat: "Scholarship", title: "Global Excellence Award", deadline: "Apr 02", tone: "from-fuchsia-500 to-pink-500" },
-  { cat: "Competition", title: "Design Challenge 2026", deadline: "Feb 28", tone: "from-cyan-500 to-blue-500" },
-  { cat: "Hackathon", title: "AI for Good Hackathon", deadline: "Mar 22", tone: "from-violet-500 to-indigo-500" },
-  { cat: "Volunteer", title: "Teach the Future", deadline: "Rolling", tone: "from-emerald-500 to-cyan-500" },
-  { cat: "Exchange", title: "Erasmus+ 2026", deadline: "May 10", tone: "from-orange-500 to-fuchsia-500" },
+  { cat: "Internship", title: "Google STEP Program", deadline: "Mar 15", image: oppInternship },
+  { cat: "Scholarship", title: "Global Excellence Award", deadline: "Apr 02", image: oppScholarship },
+  { cat: "Competition", title: "Design Challenge 2026", deadline: "Feb 28", image: oppCompetition },
+  { cat: "Hackathon", title: "AI for Good Hackathon", deadline: "Mar 22", image: oppHackathon },
+  { cat: "Volunteer", title: "Teach the Future", deadline: "Rolling", image: oppVolunteer },
+  { cat: "Exchange", title: "Erasmus+ 2026", deadline: "May 10", image: oppExchange },
 ];
 
 const testimonials = [
@@ -500,9 +506,17 @@ function Opportunities() {
               whileHover={{ y: -6 }}
               className="rounded-3xl overflow-hidden border border-border bg-card group"
             >
-              <div className="h-32 bg-primary relative">
-
-                <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white/90 bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
+              <div className="h-40 bg-primary relative overflow-hidden">
+                <img
+                  src={o.image}
+                  alt={o.title}
+                  loading="lazy"
+                  width={800}
+                  height={512}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/30" />
+                <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
                   {o.cat}
                 </span>
               </div>
