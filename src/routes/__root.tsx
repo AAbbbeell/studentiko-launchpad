@@ -77,10 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Studentiko — Empower Your Future" },
+      { title: "Studentico — Empower Your Future" },
       { name: "description", content: "All-in-one student platform for career training, mentorship, internships, scholarships and real-world opportunities." },
-      { name: "author", content: "Studentiko" },
-      { property: "og:title", content: "Studentiko — Empower Your Future" },
+      { name: "author", content: "Studentico" },
+      { property: "og:title", content: "Studentico — Empower Your Future" },
       { property: "og:description", content: "Career training, mentorship, internships and scholarships — everything students need to build their future." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
