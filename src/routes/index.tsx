@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Studentiko — Empower Your Future" },
+      { title: "Studentico — Empower Your Future" },
       { name: "description", content: "All-in-one student platform for career training, mentorship, internships, scholarships and real-world opportunities." },
-      { property: "og:title", content: "Studentiko — Empower Your Future" },
+      { property: "og:title", content: "Studentico — Empower Your Future" },
       { property: "og:description", content: "Career training, mentorship, internships and scholarships — everything students need to build their future." },
     ],
   }),
@@ -101,9 +101,9 @@ const opportunities = [
 ];
 
 const testimonials = [
-  { name: "Amina K.", uni: "University of Nairobi", quote: "Studentiko connected me to a mentor who helped me land my first internship at a global firm.", initials: "AK" },
+  { name: "Amina K.", uni: "University of Nairobi", quote: "Studentico connected me to a mentor who helped me land my first internship at a global firm.", initials: "AK" },
   { name: "Rahul S.", uni: "IIT Delhi", quote: "The career roadmap gave me clarity. I went from unsure to shipping real projects in three months.", initials: "RS" },
-  { name: "Lina M.", uni: "Sorbonne Université", quote: "I found a scholarship I never knew existed. Studentiko literally changed my trajectory.", initials: "LM" },
+  { name: "Lina M.", uni: "Sorbonne Université", quote: "I found a scholarship I never knew existed. Studentico literally changed my trajectory.", initials: "LM" },
   { name: "Kwame O.", uni: "University of Ghana", quote: "The community here feels like a co-op of ambitious friends all pushing each other forward.", initials: "KO" },
 ];
 
@@ -147,7 +147,7 @@ function Nav() {
           <span className="grid place-items-center h-9 w-9 rounded-2xl gradient-brand text-white shadow-lg shadow-indigo-500/30">
             <Sparkles className="h-4 w-4" />
           </span>
-          <span className="text-gradient">Studentiko</span>
+          <span className="text-gradient">Studentico</span>
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           {links.map((l) => (
@@ -240,7 +240,7 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.05 }}
             className="mt-6 font-display font-black tracking-tight text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
           >
-            Empower Your <span className="text-gradient">Future</span> with Studentiko
+            Empower Your <span className="text-gradient">Future</span> with Studentico
           </motion.h1>
 
           <motion.p
@@ -585,7 +585,7 @@ function Community() {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Community"
-          title={<>Join the <span className="text-gradient">Studentiko</span> community</>}
+          title={<>Join the <span className="text-gradient">Studentico</span> community</>}
           sub="Ambitious students helping each other grow — every day, in every timezone."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -629,11 +629,11 @@ function CTA() {
             Start Building Your <br className="hidden md:block" /> Dream Career Today
           </motion.h2>
           <p className="relative mt-6 text-white/85 text-lg max-w-2xl mx-auto">
-            Join thousands of students preparing for their future with Studentiko.
+            Join thousands of students preparing for their future with Studentico.
           </p>
           <div className="relative mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <button className="rounded-full bg-white text-primary font-semibold px-8 py-3.5 shadow-xl hover:-translate-y-0.5 transition">
-              Join Studentiko
+              Join Studentico
             </button>
             <button className="rounded-full border border-white/60 text-white font-semibold px-8 py-3.5 hover:bg-white/10 transition">
               Become a Mentor
@@ -647,7 +647,7 @@ function CTA() {
 
 function Footer() {
   const cols = [
-    { title: "Studentiko", links: ["About", "Programs", "Contact"] },
+    { title: "Studentico", links: ["About", "Programs", "Contact"] },
     { title: "Resources", links: ["Blog", "Help Center", "Career Guide"] },
     { title: "Quick Links", links: ["Mentorship", "Scholarships", "Internships"] },
   ];
@@ -659,7 +659,7 @@ function Footer() {
             <span className="grid place-items-center h-9 w-9 rounded-2xl gradient-brand">
               <Sparkles className="h-4 w-4" />
             </span>
-            Studentiko
+            Studentico
           </div>
           <p className="mt-4 text-sm text-white/60 max-w-sm">
             The all-in-one platform helping students learn, connect and launch their careers.
@@ -687,7 +687,7 @@ function Footer() {
         ))}
       </div>
       <div className="mx-auto max-w-7xl px-6 mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
-        <div>© {new Date().getFullYear()} Studentiko. All rights reserved.</div>
+        <div>© {new Date().getFullYear()} Studentico. All rights reserved.</div>
         <div className="flex gap-4">
           {[Twitter, Linkedin, Instagram, Facebook, Github].map((Icon, i) => (
             <a key={i} href="#" className="h-9 w-9 rounded-full grid place-items-center bg-white/10 hover:bg-white/20 transition">
