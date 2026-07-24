@@ -48,7 +48,7 @@ const stats = [
   { v: "50+", l: "Career Partners" },
 ];
 
-const brands = ["Google", "Microsoft", "Flutter", "Meta", "GitHub", "AWS", "IBM", "Oracle"];
+
 
 const features = [
   { icon: GraduationCap, title: "Career Training", desc: "Professional courses taught by industry experts.", color: "indigo" },
@@ -112,7 +112,7 @@ function Landing() {
     <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       <Nav />
       <Hero />
-      <TrustedBy />
+      
       <Features />
       <Programs />
       <Benefits />
@@ -358,29 +358,6 @@ function Hero() {
   );
 }
 
-function TrustedBy() {
-  return (
-    <section className="py-14 border-y border-border/60 bg-white/60">
-      <div className="mx-auto max-w-7xl px-6">
-        <p className="text-center text-xs uppercase tracking-[0.25em] text-muted-foreground font-semibold">
-          Trusted by students placed at
-        </p>
-        <div className="mt-6 overflow-hidden">
-          <div className="flex gap-14 animate-marquee whitespace-nowrap">
-            {[...brands, ...brands].map((b, i) => (
-              <span
-                key={i}
-                className="font-display text-2xl md:text-3xl font-bold text-muted-foreground/60 hover:text-foreground grayscale hover:grayscale-0 transition"
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) {
   return (
