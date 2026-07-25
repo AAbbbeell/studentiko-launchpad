@@ -6,6 +6,9 @@ import {
   Code2, Palette, Cloud, Shield, Brain, BarChart3, Megaphone, Target,
   Map, FileText, MessageSquare, BadgeCheck, Network, Handshake, Bell, Trophy, LineChart,
   ArrowRight, Sparkles, Star, Menu, X,
+  Shirt, ShoppingBag, Footprints, Backpack, Watch, FlaskConical,
+  Truck, Droplets,
+  Camera, Video, Smartphone, Scissors, Sun, Zap, ChefHat, Cake, PenTool,
 } from "lucide-react";
 import { Twitter, Linkedin, Instagram, Facebook, Github, Discord, Telegram, WhatsApp } from "@/lib/social-icons";
 
@@ -20,6 +23,13 @@ import oppCompetition from "@/assets/opp-competition.jpg";
 import oppHackathon from "@/assets/opp-hackathon.jpg";
 import oppVolunteer from "@/assets/opp-volunteer.jpg";
 import oppExchange from "@/assets/opp-exchange.jpg";
+import productClothes from "@/assets/product-clothes.jpg";
+import productAccessories from "@/assets/product-accessories.jpg";
+import productLabcoat from "@/assets/product-labcoat.jpg";
+import productFootwear from "@/assets/product-footwear.jpg";
+import productBags from "@/assets/product-bags.jpg";
+import oppStartup from "@/assets/opp-startup.jpg";
+import oppEntrepreneurship from "@/assets/opp-entrepreneurship.jpg";
 
 export const Route = createFileRoute("/")({
   component: Landing,
