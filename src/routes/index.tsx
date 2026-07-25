@@ -150,9 +150,11 @@ function Landing() {
     <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       <Nav />
       <Hero />
-      
+      <Products />
+      <Services />
       <Features />
       <Programs />
+      <Skills />
       <Benefits />
       <Opportunities />
       <Testimonials />
