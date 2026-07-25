@@ -171,7 +171,7 @@ function Nav() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 20));
 
-  const links = ["Home", "Programs", "Opportunities", "Mentorship", "Community", "About"];
+  const links = ["Home", "Products", "Services", "Skills", "Programs", "Opportunities", "Community", "About"];
 
   return (
     <motion.header
