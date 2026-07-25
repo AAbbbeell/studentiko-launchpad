@@ -108,6 +108,34 @@ const opportunities = [
   { cat: "Hackathon", title: "AI for Good Hackathon", deadline: "Mar 22", image: oppHackathon },
   { cat: "Volunteer", title: "Teach the Future", deadline: "Rolling", image: oppVolunteer },
   { cat: "Exchange", title: "Erasmus+ 2026", deadline: "May 10", image: oppExchange },
+  { cat: "Startup", title: "Student Startup Packages", deadline: "Rolling", image: oppStartup },
+  { cat: "Entrepreneurship", title: "Entrepreneurship Tools Empowerment", deadline: "Rolling", image: oppEntrepreneurship },
+];
+
+const products = [
+  { image: productClothes, title: "Clothes", tag: "Apparel" },
+  { image: productAccessories, title: "Accessories", tag: "Style" },
+  { image: productLabcoat, title: "Lab Coats", tag: "Essential" },
+  { image: productFootwear, title: "Footwear", tag: "Comfort" },
+  { image: productBags, title: "Bags", tag: "Campus" },
+];
+
+const services = [
+  { icon: Droplets, title: "Laundry", desc: "Fast, affordable laundry service for busy students." },
+  { icon: Truck, title: "Courier", desc: "Reliable pickup and delivery across campus and beyond." },
+];
+
+const skills = [
+  { icon: PenTool, title: "Graphic Design", level: "Beginner to Pro" },
+  { icon: ChefHat, title: "Baking", level: "Beginner to Pro" },
+  { icon: Camera, title: "Photography", level: "Beginner to Pro" },
+  { icon: Cake, title: "Catering", level: "Beginner to Pro" },
+  { icon: Video, title: "Mobile Videography", level: "Beginner to Pro" },
+  { icon: Code2, title: "Software Development", level: "Beginner to Pro" },
+  { icon: Scissors, title: "Hairdressing", level: "Beginner to Pro" },
+  { icon: Scissors, title: "Barbing", level: "Beginner to Pro" },
+  { icon: Palette, title: "Crocheting", level: "Beginner to Pro" },
+  { icon: Sun, title: "Solar Installation", level: "Beginner to Pro" },
 ];
 
 const testimonials = [
