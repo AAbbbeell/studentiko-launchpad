@@ -446,7 +446,7 @@ function Features() {
 
 function Programs() {
   return (
-    <section className="py-24 md:py-32 bg-white/60 border-y border-border/60">
+    <section id="programs" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Programs"
