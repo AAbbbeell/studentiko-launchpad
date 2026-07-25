@@ -413,7 +413,7 @@ function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: React
 
 function Features() {
   return (
-    <section id="programs" className="py-24 md:py-32 relative">
+    <section id="features" className="py-24 md:py-32 relative">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Features"
