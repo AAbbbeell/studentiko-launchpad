@@ -479,6 +479,126 @@ function Programs() {
   );
 }
 
+function Products() {
+  return (
+    <section id="products" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Student Store"
+          title={<>Essential <span className="text-gradient">student products</span></>}
+          sub="Everything you need for campus life — quality items at student-friendly prices."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {products.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              whileHover={{ y: -6 }}
+              className="rounded-3xl overflow-hidden border border-border bg-card group"
+            >
+              <div className="h-44 bg-primary relative overflow-hidden">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  width={400}
+                  height={400}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/20" />
+                <span className="absolute top-3 left-3 text-xs font-semibold uppercase tracking-wider text-white bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
+                  {p.tag}
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="font-display font-bold text-lg">{p.title}</h3>
+                <button className="mt-4 w-full rounded-full gradient-brand text-white font-semibold py-2.5 shadow-lg shadow-indigo-500/30 group-hover:shadow-indigo-500/50 transition">
+                  Shop Now
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="py-24 md:py-32 relative">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Campus Services"
+          title={<>Services built for <span className="text-gradient">student life</span></>}
+          sub="Save time with reliable, affordable services you can trust."
+        />
+        <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          {services.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              whileHover={{ y: -6 }}
+              className="rounded-3xl border border-border bg-card p-7 hover:border-primary/40 transition group"
+            >
+              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
+                <s.icon className="h-7 w-7" />
+              </div>
+              <h3 className="mt-5 font-display font-bold text-lg">{s.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+              <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
+                Learn more <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Vocational Skills"
+          title={<>Learn practical skills that <span className="text-gradient">earn income</span></>}
+          sub="Hands-on training in high-demand trades and creative crafts."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {skills.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.03 }}
+              whileHover={{ y: -6 }}
+              className="rounded-3xl border border-border bg-card p-6 hover:border-primary/40 transition group"
+            >
+              <div className="h-12 w-12 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
+                <s.icon className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 font-display font-bold text-base">{s.title}</h3>
+              <p className="mt-1 text-xs text-muted-foreground">{s.level}</p>
+              <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
+                Enroll <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Benefits() {
   return (
     <section id="mentorship" className="py-24 md:py-32 relative">
