@@ -6,6 +6,9 @@ import {
   Code2, Palette, Cloud, Shield, Brain, BarChart3, Megaphone, Target,
   Map, FileText, MessageSquare, BadgeCheck, Network, Handshake, Bell, Trophy, LineChart,
   ArrowRight, Sparkles, Star, Menu, X,
+  Shirt, ShoppingBag, Footprints, Backpack, Watch, FlaskConical,
+  Truck, Droplets,
+  Camera, Video, Smartphone, Scissors, Sun, Zap, ChefHat, Cake, PenTool,
 } from "lucide-react";
 import { Twitter, Linkedin, Instagram, Facebook, Github, Discord, Telegram, WhatsApp } from "@/lib/social-icons";
 
@@ -20,6 +23,13 @@ import oppCompetition from "@/assets/opp-competition.jpg";
 import oppHackathon from "@/assets/opp-hackathon.jpg";
 import oppVolunteer from "@/assets/opp-volunteer.jpg";
 import oppExchange from "@/assets/opp-exchange.jpg";
+import productClothes from "@/assets/product-clothes.jpg";
+import productAccessories from "@/assets/product-accessories.jpg";
+import productLabcoat from "@/assets/product-labcoat.jpg";
+import productFootwear from "@/assets/product-footwear.jpg";
+import productBags from "@/assets/product-bags.jpg";
+import oppStartup from "@/assets/opp-startup.jpg";
+import oppEntrepreneurship from "@/assets/opp-entrepreneurship.jpg";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -98,6 +108,34 @@ const opportunities = [
   { cat: "Hackathon", title: "AI for Good Hackathon", deadline: "Mar 22", image: oppHackathon },
   { cat: "Volunteer", title: "Teach the Future", deadline: "Rolling", image: oppVolunteer },
   { cat: "Exchange", title: "Erasmus+ 2026", deadline: "May 10", image: oppExchange },
+  { cat: "Startup", title: "Student Startup Packages", deadline: "Rolling", image: oppStartup },
+  { cat: "Entrepreneurship", title: "Entrepreneurship Tools Empowerment", deadline: "Rolling", image: oppEntrepreneurship },
+];
+
+const products = [
+  { image: productClothes, title: "Clothes", tag: "Apparel" },
+  { image: productAccessories, title: "Accessories", tag: "Style" },
+  { image: productLabcoat, title: "Lab Coats", tag: "Essential" },
+  { image: productFootwear, title: "Footwear", tag: "Comfort" },
+  { image: productBags, title: "Bags", tag: "Campus" },
+];
+
+const services = [
+  { icon: Droplets, title: "Laundry", desc: "Fast, affordable laundry service for busy students." },
+  { icon: Truck, title: "Courier", desc: "Reliable pickup and delivery across campus and beyond." },
+];
+
+const skills = [
+  { icon: PenTool, title: "Graphic Design", level: "Beginner to Pro" },
+  { icon: ChefHat, title: "Baking", level: "Beginner to Pro" },
+  { icon: Camera, title: "Photography", level: "Beginner to Pro" },
+  { icon: Cake, title: "Catering", level: "Beginner to Pro" },
+  { icon: Video, title: "Mobile Videography", level: "Beginner to Pro" },
+  { icon: Code2, title: "Software Development", level: "Beginner to Pro" },
+  { icon: Scissors, title: "Hairdressing", level: "Beginner to Pro" },
+  { icon: Scissors, title: "Barbing", level: "Beginner to Pro" },
+  { icon: Palette, title: "Crocheting", level: "Beginner to Pro" },
+  { icon: Sun, title: "Solar Installation", level: "Beginner to Pro" },
 ];
 
 const testimonials = [
@@ -112,9 +150,11 @@ function Landing() {
     <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       <Nav />
       <Hero />
-      
+      <Products />
+      <Services />
       <Features />
       <Programs />
+      <Skills />
       <Benefits />
       <Opportunities />
       <Testimonials />
@@ -131,7 +171,7 @@ function Nav() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 20));
 
-  const links = ["Home", "Programs", "Opportunities", "Mentorship", "Community", "About"];
+  const links = ["Home", "Products", "Services", "Skills", "Programs", "Opportunities", "Community", "About"];
 
   return (
     <motion.header
@@ -373,7 +413,7 @@ function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: React
 
 function Features() {
   return (
-    <section id="programs" className="py-24 md:py-32 relative">
+    <section id="features" className="py-24 md:py-32 relative">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Features"
@@ -406,7 +446,7 @@ function Features() {
 
 function Programs() {
   return (
-    <section className="py-24 md:py-32 bg-white/60 border-y border-border/60">
+    <section id="programs" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Programs"
@@ -429,6 +469,126 @@ function Programs() {
               <h3 className="mt-5 font-display font-bold text-lg">{p.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{p.d} · Certificate included</p>
               <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
+                Enroll <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Products() {
+  return (
+    <section id="products" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Student Store"
+          title={<>Essential <span className="text-gradient">student products</span></>}
+          sub="Everything you need for campus life — quality items at student-friendly prices."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {products.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              whileHover={{ y: -6 }}
+              className="rounded-3xl overflow-hidden border border-border bg-card group"
+            >
+              <div className="h-44 bg-primary relative overflow-hidden">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  width={400}
+                  height={400}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/20" />
+                <span className="absolute top-3 left-3 text-xs font-semibold uppercase tracking-wider text-white bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
+                  {p.tag}
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="font-display font-bold text-lg">{p.title}</h3>
+                <button className="mt-4 w-full rounded-full gradient-brand text-white font-semibold py-2.5 shadow-lg shadow-indigo-500/30 group-hover:shadow-indigo-500/50 transition">
+                  Shop Now
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="py-24 md:py-32 relative">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Campus Services"
+          title={<>Services built for <span className="text-gradient">student life</span></>}
+          sub="Save time with reliable, affordable services you can trust."
+        />
+        <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          {services.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              whileHover={{ y: -6 }}
+              className="rounded-3xl border border-border bg-card p-7 hover:border-primary/40 transition group"
+            >
+              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
+                <s.icon className="h-7 w-7" />
+              </div>
+              <h3 className="mt-5 font-display font-bold text-lg">{s.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+              <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
+                Learn more <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="Vocational Skills"
+          title={<>Learn practical skills that <span className="text-gradient">earn income</span></>}
+          sub="Hands-on training in high-demand trades and creative crafts."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {skills.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.03 }}
+              whileHover={{ y: -6 }}
+              className="rounded-3xl border border-border bg-card p-6 hover:border-primary/40 transition group"
+            >
+              <div className="h-12 w-12 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
+                <s.icon className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 font-display font-bold text-base">{s.title}</h3>
+              <p className="mt-1 text-xs text-muted-foreground">{s.level}</p>
+              <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
                 Enroll <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </motion.div>
