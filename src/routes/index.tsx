@@ -184,8 +184,7 @@ function Nav() {
     >
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-display font-extrabold text-xl">
-          <img src="/ST-LOGO.png" alt="Studentico logo" className="h-19 w-19 object-contain " />
-          <img src="/STUDENTICO.png" alt="Studentico" className="h-26 w-25 object-contain" />
+          <img src="/LOGO-COMBO-BLACK.png" alt="Studentico" className="h-26 w-25 object-contain" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           {links.map((l) => (
