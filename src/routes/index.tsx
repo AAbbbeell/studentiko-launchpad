@@ -78,16 +78,6 @@ const featureColorStyles: Record<string, { bg: string; cardBg: string; text: str
   emerald: { bg: "bg-emerald-100", cardBg: "bg-emerald-50/90", text: "text-emerald-600", shadow: "shadow-emerald-500/20", border: "border-emerald-100" },
 };
 
-const programs = [
-  { icon: Code2, title: "Software Development", d: "16 weeks" },
-  { icon: Palette, title: "UI/UX Design", d: "12 weeks" },
-  { icon: Cloud, title: "Cloud Computing", d: "10 weeks" },
-  { icon: Shield, title: "Cybersecurity", d: "14 weeks" },
-  { icon: Brain, title: "AI & Machine Learning", d: "16 weeks" },
-  { icon: BarChart3, title: "Data Analysis", d: "12 weeks" },
-  { icon: Megaphone, title: "Digital Marketing", d: "8 weeks" },
-  { icon: Target, title: "Product Management", d: "10 weeks" },
-];
 
 const benefits = [
   { icon: Map, title: "Career Roadmap", d: "A personalized path from where you are to where you want to be." },
@@ -153,7 +143,6 @@ function Landing() {
       <Products />
       <Services />
       <Features />
-      <Programs />
       <Skills />
       <Benefits />
       <Opportunities />
@@ -171,7 +160,7 @@ function Nav() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 20));
 
-  const links = ["Home", "Products", "Services", "Skills", "Programs", "Opportunities", "Community", "About"];
+  const links = ["Home", "Products", "Services", "Skills", "Opportunities", "Community", "About"];
 
   return (
     <motion.header
@@ -441,40 +430,6 @@ function Features() {
   );
 }
 
-function Programs() {
-  return (
-    <section id="programs" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading
-          eyebrow="Programs"
-          title={<>Learn skills that <span className="text-gradient">actually get you hired</span></>}
-        />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {programs.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.04 }}
-              whileHover={{ y: -6 }}
-              className="rounded-3xl border border-border bg-card p-6 hover:border-primary/40 transition group"
-            >
-              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
-                <p.icon className="h-7 w-7" />
-              </div>
-              <h3 className="mt-5 font-display font-bold text-lg">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{p.d} · Certificate included</p>
-              <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
-                Enroll <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Products() {
   return (
@@ -804,7 +759,7 @@ function CTA() {
 
 function Footer() {
   const cols = [
-    { title: "Studentico", links: ["About", "Programs", "Contact"] },
+    { title: "Studentico", links: ["About", "Services", "Contact"] },
     { title: "Resources", links: ["Blog", "Help Center", "Career Guide"] },
     { title: "Quick Links", links: ["Mentorship", "Scholarships", "Internships"] },
   ];
