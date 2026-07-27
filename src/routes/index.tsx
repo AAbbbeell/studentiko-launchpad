@@ -184,10 +184,8 @@ function Nav() {
     >
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-display font-extrabold text-xl">
-          <span className="grid place-items-center h-9 w-9 rounded-2xl gradient-brand text-white shadow-lg shadow-indigo-500/30">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <span className="text-gradient">Studentico</span>
+          <img src="/ST-LOGO.png" alt="Studentico logo" className="h-19 w-19 object-contain " />
+          <img src="/STUDENTICO.png" alt="Studentico" className="h-26 w-25 object-contain" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
           {links.map((l) => (
@@ -816,10 +814,8 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-6 grid gap-10 md:grid-cols-5">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 font-display font-extrabold text-xl text-white">
-            <span className="grid place-items-center h-9 w-9 rounded-2xl gradient-brand">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            Studentico
+            <img src="/ST-LOGO.png" alt="Studentico logo" className="h-9 w-9 rounded-2xl object-contain" />
+            <img src="/STUDENTICO.png" alt="Studentico" className="h-6 object-contain" />
           </div>
           <p className="mt-4 text-sm text-white/60 max-w-sm">
             The all-in-one platform helping students learn, connect and launch their careers.
