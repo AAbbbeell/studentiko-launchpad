@@ -30,6 +30,18 @@ import productFootwear from "@/assets/product-footwear.jpg";
 import productBags from "@/assets/product-bags.jpg";
 import oppStartup from "@/assets/opp-startup.jpg";
 import oppEntrepreneurship from "@/assets/opp-entrepreneurship.jpg";
+import skillGraphicDesign from "@/assets/skill-graphic-design.jpg";
+import skillBaking from "@/assets/skill-baking.jpg";
+import skillPhotography from "@/assets/skill-photography.jpg";
+import skillCatering from "@/assets/skill-catering.jpg";
+import skillVideography from "@/assets/skill-videography.jpg";
+import skillSoftware from "@/assets/skill-software.jpg";
+import skillHairdressing from "@/assets/skill-hairdressing.jpg";
+import skillBarbing from "@/assets/skill-barbing.jpg";
+import skillCrochet from "@/assets/skill-crochet.jpg";
+import skillSolar from "@/assets/skill-solar.jpg";
+import serviceLaundry from "@/assets/service-laundry.jpg";
+import serviceCourier from "@/assets/service-courier.jpg";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -111,21 +123,21 @@ const products = [
 ];
 
 const services = [
-  { icon: Droplets, title: "Laundry", desc: "Fast, affordable laundry service for busy students." },
-  { icon: Truck, title: "Courier", desc: "Reliable pickup and delivery across campus and beyond." },
+  { icon: Droplets, title: "Laundry", desc: "Fast, affordable wash-and-fold with pickup at your hostel door.", image: serviceLaundry },
+  { icon: Truck, title: "Courier", desc: "Reliable same-day pickup and delivery across campus and beyond.", image: serviceCourier },
 ];
 
 const skills = [
-  { icon: PenTool, title: "Graphic Design", level: "Beginner to Pro" },
-  { icon: ChefHat, title: "Baking", level: "Beginner to Pro" },
-  { icon: Camera, title: "Photography", level: "Beginner to Pro" },
-  { icon: Cake, title: "Catering", level: "Beginner to Pro" },
-  { icon: Video, title: "Mobile Videography", level: "Beginner to Pro" },
-  { icon: Code2, title: "Software Development", level: "Beginner to Pro" },
-  { icon: Scissors, title: "Hairdressing", level: "Beginner to Pro" },
-  { icon: Scissors, title: "Barbing", level: "Beginner to Pro" },
-  { icon: Palette, title: "Crocheting", level: "Beginner to Pro" },
-  { icon: Sun, title: "Solar Installation", level: "Beginner to Pro" },
+  { icon: PenTool, title: "Graphic Design", level: "Beginner to Pro", image: skillGraphicDesign },
+  { icon: ChefHat, title: "Baking", level: "Beginner to Pro", image: skillBaking },
+  { icon: Camera, title: "Photography", level: "Beginner to Pro", image: skillPhotography },
+  { icon: Cake, title: "Catering", level: "Beginner to Pro", image: skillCatering },
+  { icon: Video, title: "Mobile Videography", level: "Beginner to Pro", image: skillVideography },
+  { icon: Code2, title: "Software Development", level: "Beginner to Pro", image: skillSoftware },
+  { icon: Scissors, title: "Hairdressing", level: "Beginner to Pro", image: skillHairdressing },
+  { icon: Scissors, title: "Barbing", level: "Beginner to Pro", image: skillBarbing },
+  { icon: Palette, title: "Crocheting", level: "Beginner to Pro", image: skillCrochet },
+  { icon: Sun, title: "Solar Installation", level: "Beginner to Pro", image: skillSolar },
 ];
 
 const testimonials = [
@@ -304,7 +316,9 @@ function Hero() {
                 key={s.l}
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
               >
-                <div className="font-display text-2xl md:text-3xl font-extrabold text-gradient">{s.v}</div>
+                <div className="font-display text-2xl md:text-3xl font-extrabold text-gradient">
+                  <CountUp value={s.v} />
+                </div>
                 <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.l}</div>
               </motion.div>
             ))}
@@ -387,13 +401,37 @@ function Hero() {
 
 function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) {
   return (
-    <div className="max-w-3xl mx-auto text-center mb-14">
-      <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-semibold text-primary">
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-80px" }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+      className="max-w-3xl mx-auto text-center mb-14"
+    >
+      <motion.div
+        variants={{ hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1 } }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-semibold text-primary"
+      >
         {eyebrow}
-      </div>
-      <h2 className="mt-4 font-display font-black text-4xl md:text-5xl tracking-tight">{title}</h2>
-      {sub && <p className="mt-4 text-muted-foreground text-lg">{sub}</p>}
-    </div>
+      </motion.div>
+      <motion.h2
+        variants={{ hidden: { opacity: 0, y: 22, filter: "blur(8px)" }, show: { opacity: 1, y: 0, filter: "blur(0px)" } }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-4 font-display font-black text-4xl md:text-5xl tracking-tight"
+      >
+        {title}
+      </motion.h2>
+      {sub && (
+        <motion.p
+          variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-4 text-muted-foreground text-lg"
+        >
+          {sub}
+        </motion.p>
+      )}
+    </motion.div>
   );
 }
 
@@ -488,30 +526,73 @@ function Services() {
           title={<>Services built for <span className="text-gradient">student life</span></>}
           sub="Save time with reliable, affordable services you can trust."
         />
-        <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+        <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {services.map((s, i) => (
             <motion.div
               key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.04 }}
-              whileHover={{ y: -6 }}
-              className="rounded-3xl border border-border bg-card p-7 hover:border-primary/40 transition group"
+              initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -8 }}
+              className="relative rounded-3xl overflow-hidden border border-border bg-card group shadow-[0_4px_30px_-12px_rgba(79,70,229,0.12)] hover:shadow-[0_28px_70px_-24px_rgba(79,70,229,0.4)] transition-shadow"
             >
-              <div className="h-14 w-14 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
-                <s.icon className="h-7 w-7" />
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  width={800}
+                  height={600}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-indigo-950/35 group-hover:bg-indigo-950/20 transition-colors" />
+                <motion.div
+                  whileHover={{ rotate: -6 }}
+                  className="absolute bottom-4 left-4 h-14 w-14 rounded-2xl grid place-items-center bg-white/90 backdrop-blur text-primary shadow-lg"
+                >
+                  <s.icon className="h-7 w-7" />
+                </motion.div>
               </div>
-              <h3 className="mt-5 font-display font-bold text-lg">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
-              <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
-                Learn more <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              <div className="p-7">
+                <h3 className="font-display font-bold text-xl">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                <button className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
+                  Learn more <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function CountUp({ value }: { value: string }) {
+  const target = parseInt(value.replace(/[^0-9]/g, ""), 10) || 0;
+  const suffix = value.replace(/[0-9,]/g, "");
+  const [n, setN] = useState(0);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (!started) return;
+    let raf = 0;
+    const start = performance.now();
+    const dur = 1600;
+    const tick = (t: number) => {
+      const p = Math.min((t - start) / dur, 1);
+      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [started, target]);
+
+  return (
+    <motion.span onViewportEnter={() => setStarted(true)} viewport={{ once: true }}>
+      {n.toLocaleString()}{suffix}
+    </motion.span>
   );
 }
 
@@ -528,21 +609,34 @@ function Skills() {
           {skills.map((s, i) => (
             <motion.div
               key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.03 }}
-              whileHover={{ y: -6 }}
-              className="rounded-3xl border border-border bg-card p-6 hover:border-primary/40 transition group"
+              initial={{ opacity: 0, y: 26, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.55, delay: (i % 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -8 }}
+              className="relative rounded-3xl overflow-hidden border border-border bg-card group shadow-[0_4px_30px_-14px_rgba(79,70,229,0.12)] hover:shadow-[0_26px_60px_-24px_rgba(79,70,229,0.4)] transition-shadow"
             >
-              <div className="h-12 w-12 rounded-2xl grid place-items-center bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition">
-                <s.icon className="h-6 w-6" />
+              <div className="relative h-40 overflow-hidden">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  width={800}
+                  height={600}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-indigo-950/30 group-hover:bg-indigo-950/15 transition-colors" />
+                <div className="absolute bottom-3 left-3 h-10 w-10 rounded-xl grid place-items-center bg-white/90 backdrop-blur text-primary shadow-md">
+                  <s.icon className="h-5 w-5" />
+                </div>
               </div>
-              <h3 className="mt-5 font-display font-bold text-base">{s.title}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{s.level}</p>
-              <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all">
-                Enroll <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              <div className="p-5">
+                <h3 className="font-display font-bold text-base leading-snug">{s.title}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{s.level}</p>
+                <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
+                  Enroll <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </motion.div>
           ))}
         </div>
