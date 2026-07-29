@@ -5,7 +5,7 @@ import {
   GraduationCap, Users, Briefcase, Award, Calendar, Globe,
   Code2, Palette, Cloud, Shield, Brain, BarChart3, Megaphone, Target,
   Map, FileText, MessageSquare, BadgeCheck, Network, Handshake, Bell, Trophy, LineChart,
-  ArrowRight, Sparkles, Star, Menu, X,
+  ArrowRight, Sparkles, Star, Menu, X, Clock, Check,
   Shirt, ShoppingBag, Footprints, Backpack, Watch, FlaskConical,
   Truck, Droplets,
   Camera, Video, Smartphone, Scissors, Sun, Zap, ChefHat, Cake, PenTool,
@@ -678,6 +678,108 @@ function Benefits() {
   );
 }
 
+const oppCatStyles: Record<string, string> = {
+  Internship: "bg-indigo-500/90 text-white",
+  Scholarship: "bg-fuchsia-500/90 text-white",
+  Competition: "bg-amber-500/90 text-white",
+  Hackathon: "bg-cyan-500/90 text-white",
+  Volunteer: "bg-emerald-500/90 text-white",
+  Exchange: "bg-violet-500/90 text-white",
+  Startup: "bg-rose-500/90 text-white",
+  Entrepreneurship: "bg-sky-500/90 text-white",
+};
+
+function OpportunityCard({ o, i }: { o: (typeof opportunities)[number]; i: number }) {
+  const [applied, setApplied] = useState(false);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 34, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.65, delay: (i % 3) * 0.09, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -10 }}
+      className="relative rounded-3xl overflow-hidden border border-border bg-card group shadow-[0_4px_30px_-14px_rgba(79,70,229,0.14)] hover:shadow-[0_30px_70px_-26px_rgba(79,70,229,0.45)] transition-shadow"
+    >
+      <div className="relative h-48 overflow-hidden">
+        <motion.img
+          src={o.image}
+          alt={o.title}
+          loading="lazy"
+          width={800}
+          height={512}
+          initial={{ scale: 1.12 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-indigo-950/45 group-hover:bg-indigo-950/25 transition-colors duration-500" />
+
+        {/* sheen sweep on hover */}
+        <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 skew-x-[-18deg] bg-white/20 blur-md opacity-0 group-hover:opacity-100 group-hover:translate-x-[260%] transition-all duration-[900ms] ease-out" />
+
+        <motion.span
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 + (i % 3) * 0.09 }}
+          className={`absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg backdrop-blur ${oppCatStyles[o.cat] ?? "bg-primary/90 text-white"}`}
+        >
+          {o.cat}
+        </motion.span>
+
+        <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-black/35 backdrop-blur px-2.5 py-1.5 rounded-full">
+          <Clock className="h-3 w-3" /> {o.deadline}
+        </span>
+      </div>
+
+      <div className="p-6">
+        <h3 className="font-display font-bold text-lg leading-snug group-hover:text-primary transition-colors">{o.title}</h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">Applications close · {o.deadline}</p>
+
+        <motion.button
+          onClick={() => setApplied((v) => !v)}
+          whileTap={{ scale: 0.96 }}
+          aria-pressed={applied}
+          className={`relative mt-5 w-full overflow-hidden rounded-full font-semibold py-3 transition-colors duration-300 shadow-lg ${
+            applied
+              ? "bg-success text-white shadow-emerald-500/30"
+              : "gradient-brand text-white shadow-indigo-500/30 group-hover:shadow-indigo-500/50"
+          }`}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {applied ? (
+              <motion.span
+                key="done"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="flex items-center justify-center gap-2"
+              >
+                <Check className="h-4 w-4" /> Application Started
+              </motion.span>
+            ) : (
+              <motion.span
+                key="apply"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="flex items-center justify-center gap-2"
+              >
+                Apply Now
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      </div>
+    </motion.article>
+  );
+}
+
 function Opportunities() {
   return (
     <section id="opportunities" className="py-24 md:py-32 bg-white/60 border-y border-border/60">
@@ -688,37 +790,7 @@ function Opportunities() {
         />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {opportunities.map((o, i) => (
-            <motion.div
-              key={o.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.05 }}
-              whileHover={{ y: -6 }}
-              className="rounded-3xl overflow-hidden border border-border bg-card group"
-            >
-              <div className="h-40 bg-primary relative overflow-hidden">
-                <img
-                  src={o.image}
-                  alt={o.title}
-                  loading="lazy"
-                  width={800}
-                  height={512}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/30" />
-                <span className="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wider text-white bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
-                  {o.cat}
-                </span>
-              </div>
-              <div className="p-6">
-                <h3 className="font-display font-bold text-lg">{o.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Deadline · {o.deadline}</p>
-                <button className="mt-5 w-full rounded-full gradient-brand text-white font-semibold py-2.5 shadow-lg shadow-indigo-500/30 group-hover:shadow-indigo-500/50 transition">
-                  Apply Now
-                </button>
-              </div>
-            </motion.div>
+            <OpportunityCard key={o.title} o={o} i={i} />
           ))}
         </div>
       </div>
