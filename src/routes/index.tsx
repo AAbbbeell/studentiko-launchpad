@@ -401,13 +401,37 @@ function Hero() {
 
 function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) {
   return (
-    <div className="max-w-3xl mx-auto text-center mb-14">
-      <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-semibold text-primary">
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-80px" }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+      className="max-w-3xl mx-auto text-center mb-14"
+    >
+      <motion.div
+        variants={{ hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1 } }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-semibold text-primary"
+      >
         {eyebrow}
-      </div>
-      <h2 className="mt-4 font-display font-black text-4xl md:text-5xl tracking-tight">{title}</h2>
-      {sub && <p className="mt-4 text-muted-foreground text-lg">{sub}</p>}
-    </div>
+      </motion.div>
+      <motion.h2
+        variants={{ hidden: { opacity: 0, y: 22, filter: "blur(8px)" }, show: { opacity: 1, y: 0, filter: "blur(0px)" } }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-4 font-display font-black text-4xl md:text-5xl tracking-tight"
+      >
+        {title}
+      </motion.h2>
+      {sub && (
+        <motion.p
+          variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-4 text-muted-foreground text-lg"
+        >
+          {sub}
+        </motion.p>
+      )}
+    </motion.div>
   );
 }
 
